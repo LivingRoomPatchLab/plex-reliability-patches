@@ -1,0 +1,130 @@
+{
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "0.1.0-alpha.1",
+  "patches": [
+    {
+      "name": "Plex TV - animation target correctness",
+      "description": "Avoids restarting an animation already headed to its target;handles first-frame reversal and disabled-animation cancellation without removing normal animation.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "10.30.8.4222",
+              "versionCodes": {
+                "ARM64_V8A": 971048929
+              },
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex TV - recycled-card fallback cleanup",
+      "description": "Cancels the card's own delayed title fallback before early-return rebinding and on item clearing. Preserves unrelated callbacks and image loading.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "10.30.8.4222",
+              "versionCodes": {
+                "ARM64_V8A": 971048929
+              },
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex TV - single-snapshot remote listener",
+      "description": "Fixes a double weak-listener lookup race during remote input dispatch. Keeps existing key behavior;legacy TV only.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "10.30.8.4222",
+              "versionCodes": {
+                "ARM64_V8A": 971048929
+              },
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex legacy - optional tracker startup reduction",
+      "description": "Suppresses two reviewed Kochava startup/lazy-ID entry paths. Preserves Context validation,initializer completion and the already built metrics result. Not complete tracker removal;modern Plex Android unsupported.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": null,
+          "targets": [
+            {
+              "version": "10.30.8.4222",
+              "versionCodes": {
+                "ARM64_V8A": 971048929
+              },
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
+}
