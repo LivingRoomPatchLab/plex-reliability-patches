@@ -32,6 +32,23 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn("needs.release.result == 'success'", backmerge)
         self.assertIn("vars.PUBLISH_RELEASES == 'true'", backmerge)
 
+    def test_reviewed_legacy_patches_do_not_advertise_untested_mobile_targets(self):
+        source = (ROOT / 'patches/src/main/kotlin/community/plexreliability/PlexPatches.kt').read_text(encoding='utf-8')
+        targets = re.findall(r'compatibleWith\(compatibility\((true|false)\)\)', source)
+        self.assertEqual(4, len(targets))
+        self.assertEqual({'true'}, set(targets))
+
+    def test_patch_names_and_descriptions_are_complete_and_readable(self):
+        source = (ROOT / 'patches/src/main/kotlin/community/plexreliability/PlexPatches.kt').read_text(encoding='utf-8')
+        patches = re.findall(r'patch\(name="([^"]+)",description="([^"]+)",default=(false|true)', source)
+        self.assertEqual(4, len(patches))
+        self.assertEqual(4, len({name for name, _, _ in patches}))
+        for name, description, default in patches:
+            self.assertTrue(name.startswith('Plex TV - '))
+            self.assertTrue(description.endswith('.'))
+            self.assertNotRegex(description, r';\S')
+            self.assertEqual('false', default)
+
     def test_release_requires_private_signing_configuration_and_public_key(self):
         release = job(WORKFLOW.read_text(encoding='utf-8'), 'release')
         self.assertIn('test -n "$MORPHE_SIGNING_KEY"', release)

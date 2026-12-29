@@ -15,12 +15,16 @@ unreviewed or already-modified methods fail closed. Do not override a failed com
 - **Plex TV - single-snapshot remote listener:** retains one listener snapshot per input event, avoiding a disappearing weak-listener second lookup. Normal key dispatch is preserved.
 - **Plex TV - animation target correctness:** coalesces a repeated in-flight target, handles first-frame reversal, and cancels obsolete animations when animation is disabled. Does not globally remove animation or change normal duration/interpolation.
 - **Plex TV - recycled-card fallback cleanup:** cancels the card's own delayed title fallback before early-return rebinds and when clearing an item. Unrelated callbacks and normal image loading are preserved.
-- **Plex legacy - optional tracker startup reduction:** suppresses two reviewed Kochava initializer/lazy-ID paths while preserving Context validation, initializer completion and the existing metrics result. This is not complete tracking removal, ad blocking or a demonstrated CPU fix.
+- **Plex TV - optional tracker startup reduction:** suppresses two reviewed Kochava initializer/lazy-ID paths while preserving Context validation, initializer completion and the existing metrics result. This is not complete tracking removal, ad blocking or a demonstrated CPU fix.
 
-The first three patches are TV-only. The optional tracker patch is restricted to the same exact reviewed
-legacy input and is shared across its form factors; legacy phone use is untested. **Modern Plex Android
-2026.24.1 is NOT supported.** Its React Native tracker bridge, Promise callbacks and deep-link contracts differ.
-Do not advertise a phone port by changing the version string. See [compatibility and limits](docs/COMPATIBILITY.md).
+All four patches are TV-only in the next release. The optional tracker patch is no longer advertised as
+an untested mobile Plex entry. **Modern Plex Android 2026.24.1 is NOT supported.** Its React Native tracker
+bridge, Promise callbacks and deep-link contracts differ. Do not advertise a phone port by changing the
+version string. See [compatibility and limits](docs/COMPATIBILITY.md) and the
+[patch guide/change list](docs/PLEX_PATCH_GUIDE.md).
+
+**Unreleased source correction:** the TV grouping/description update still requires a new compiled bundle,
+full validation and actual hosted release. The prior local alpha bundle is historical, not the corrected release.
 
 ## Add this source to Morphe Manager
 
