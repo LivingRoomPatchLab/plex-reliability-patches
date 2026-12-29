@@ -3,10 +3,31 @@ name: Release
 on:
   workflow_dispatch:
   push:
+  pull_request:
 
 jobs:
+  verify:
+    name: Test and Android validation
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Verify publication gates
+        run: python3 .github/scripts/test_release_workflow.py
+      - name: Test and build Android bundle
+        run: ./gradlew :patches:test :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=1
+
   release:
     name: Release
+    needs: verify
+    if: ${{ github.event_name != 'pull_request' && vars.PUBLISH_RELEASES == 'true' }}
     permissions:
       contents: write
       id-token: write
@@ -32,6 +53,13 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Require configured release signing
+        env:
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+        run: |
+          test -n "$MORPHE_SIGNING_KEY" || { echo 'Release signing secret is not configured.'; exit 1; }
+          test -s morphe-signing.pub || { echo 'Publisher public key is missing.'; exit 1; }
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
@@ -62,8 +90,8 @@ jobs:
   backmerge:
     name: Back merge main to dev
     needs: release
-    # Runs even if the release failed, so the branches stay in sync.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    # Never write branches after a failed, validation-only or skipped release.
+    if: ${{ !cancelled() && needs.release.result == 'success' && vars.PUBLISH_RELEASES == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

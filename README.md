@@ -67,7 +67,10 @@ The release workflow and semantic-release configuration derive from the official
 Use `feat:`/`fix:` commits on `dev`; validate before merging to `main`. Generated release metadata and
 patch indexes are maintained by that workflow. It needs the ordinary repository-scoped Actions token,
 not a personal token committed to source. No AI issue triage or public-data upload service is activated.
-A local release candidate is not a published GitHub release. See [maintainer guide](docs/MAINTAINING.md).
+A local release candidate is not a published GitHub release. See [maintainer guide](docs/MAINTAINING.md)
+and [publication identity / first-push gates](docs/PUBLICATION_IDENTITY.md). First pushes run validation only;
+publication requires explicit repository opt-in and configured publisher signing. An organization gives separate
+public branding, not guaranteed anonymity for the personal account administering it.
 
 ## License and provenance
 
