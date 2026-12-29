@@ -135,3 +135,8 @@ tasks.test {
     maxParallelForks = 1
     jvmArgs("-XX:ActiveProcessorCount=2")
 }
+
+// Keep Java fixture bytecode aligned with the plugin's Kotlin/JVM 11 target.
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(11)
+}
