@@ -1,35 +1,18 @@
-# Local patch catalog
+# Patches
 
-**Unpublished experimental candidate.** Generated values below come from the actual SDK-loaded bundle.
+> Generated from `patches-list.json` — **v0.1.0-alpha.1** (`main`) · **4 patches** across **1 app** · back to [README](README.md)
 
-## Plex TV - animation target correctness
+---
 
-Avoids restarting an animation already headed to its target;handles first-frame reversal and disabled-animation cancellation without removing normal animation.
+## Plex (Android TV) (com.plexapp.android)
 
-- Default: off.
-- Original input: `com.plexapp.android` / `10.30.8.4222` / `971048929` / ARM64.
-- Form factor: TV.
+**Supported versions:** `experimental 10.30.8.4222`
 
-## Plex TV - recycled-card fallback cleanup
+| Patch | Details |
+|---|---|
+| **Plex TV - animation target correctness** | Avoids restarting an animation already headed to its target; handles first-frame reversal and disabled-animation cancellation without removing normal animation. |
+| **Plex TV - optional tracker startup reduction** | Suppresses two reviewed legacy Kochava startup/lazy-ID entry paths. Preserves Context validation, initializer completion and the existing metrics result. Not complete tracker removal or a measured CPU fix; modern phone Plex is unsupported. |
+| **Plex TV - recycled-card fallback cleanup** | Cancels the card's own delayed title fallback before early-return rebinding and on item clearing. Preserves unrelated callbacks and image loading. |
+| **Plex TV - single-snapshot remote listener** | Fixes a double weak-listener lookup race during remote input dispatch. Keeps existing key behavior; legacy TV only. |
 
-Cancels the card's own delayed title fallback before early-return rebinding and on item clearing. Preserves unrelated callbacks and image loading.
-
-- Default: off.
-- Original input: `com.plexapp.android` / `10.30.8.4222` / `971048929` / ARM64.
-- Form factor: TV.
-
-## Plex TV - single-snapshot remote listener
-
-Fixes a double weak-listener lookup race during remote input dispatch. Keeps existing key behavior;legacy TV only.
-
-- Default: off.
-- Original input: `com.plexapp.android` / `10.30.8.4222` / `971048929` / ARM64.
-- Form factor: TV.
-
-## Plex legacy - optional tracker startup reduction
-
-Suppresses two reviewed Kochava startup/lazy-ID entry paths. Preserves Context validation,initializer completion and the already built metrics result. Not complete tracker removal;modern Plex Android unsupported.
-
-- Default: off.
-- Original input: `com.plexapp.android` / `10.30.8.4222` / `971048929` / ARM64.
-- Form factor: same reviewed legacy input across form factors; phone use untested.
+---

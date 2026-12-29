@@ -26,3 +26,9 @@ expects a signing key. Preserve normal source and APK trust checks.
 The small extra regression cases use Java so they can compile without re-running the full Kotlin
 compiler on a low-memory host. They retain the same three test assertions, not omitted coverage.
 The pinned public changelog dependency uses HTTPS instead of SSH, preserving its exact commit.
+
+## First hosted experimental release
+
+The initial alpha uses the maintained Gradle build/test/API/metadata generation and official documentation generator, followed by a draft release and local SDK signing. This controlled bootstrap keeps the publisher private key off GitHub. The resulting signed asset and feed must be independently downloaded and verified before announcing the source. Keep automated PUBLISH_RELEASES disabled unless an owner-private signing arrangement or an equally verified local-sign process is selected; never upload a private key as an agent shortcut.
+
+The earlier local-candidate limitations above are historical. GitHub Actions now passed full compilation, Android API checking, all11 regression tests and generated metadata for the corrected TV grouping. Physical Manager import/application and playback/performance acceptance remain owner tests. See CHANGELOG.md and the release assets for the actual version.

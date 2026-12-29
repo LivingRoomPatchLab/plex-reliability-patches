@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Plex TV - animation target correctness",
-      "description": "Avoids restarting an animation already headed to its target;handles first-frame reversal and disabled-animation cancellation without removing normal animation.",
+      "description": "Avoids restarting an animation already headed to its target; handles first-frame reversal and disabled-animation cancellation without removing normal animation.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -26,7 +26,38 @@
               },
               "isExperimental": true,
               "minSdk": 26,
-              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations; no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex TV - optional tracker startup reduction",
+      "description": "Suppresses two reviewed legacy Kochava startup/lazy-ID entry paths. Preserves Context validation, initializer completion and the existing metrics result. Not complete tracker removal or a measured CPU fix; modern phone Plex is unsupported.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "10.30.8.4222",
+              "versionCodes": {
+                "ARM64_V8A": 971048929
+              },
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations; no measured speed or complete app acceptance claim."
             }
           ]
         }
@@ -57,7 +88,7 @@
               },
               "isExperimental": true,
               "minSdk": 26,
-              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations; no measured speed or complete app acceptance claim."
             }
           ]
         }
@@ -66,7 +97,7 @@
     },
     {
       "name": "Plex TV - single-snapshot remote listener",
-      "description": "Fixes a double weak-listener lookup race during remote input dispatch. Keeps existing key behavior;legacy TV only.",
+      "description": "Fixes a double weak-listener lookup race during remote input dispatch. Keeps existing key behavior; legacy TV only.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -88,38 +119,7 @@
               },
               "isExperimental": true,
               "minSdk": 26,
-              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Plex legacy - optional tracker startup reduction",
-      "description": "Suppresses two reviewed Kochava startup/lazy-ID entry paths. Preserves Context validation,initializer completion and the already built metrics result. Not complete tracker removal;modern Plex Android unsupported.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.plexapp.android",
-          "name": "Plex",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": [
-            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
-          ],
-          "formFactor": null,
-          "targets": [
-            {
-              "version": "10.30.8.4222",
-              "versionCodes": {
-                "ARM64_V8A": 971048929
-              },
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": "Exact reviewed legacy ARM64 input. Experimental transformations;no measured speed or complete app acceptance claim."
+              "description": "Exact reviewed legacy ARM64 input. Experimental transformations; no measured speed or complete app acceptance claim."
             }
           ]
         }
