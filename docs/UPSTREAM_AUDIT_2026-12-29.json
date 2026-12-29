@@ -1,0 +1,239 @@
+{
+  "review_date": "2026-12-29",
+  "status": "audit_only_not_integrated",
+  "coverage": "Current Morphe catalog exact package plus bounded primary-repository discovery; excludes universal patches; not a guarantee of all private/unindexed repos.",
+  "totals": {
+    "external_catalog_sources": 6,
+    "exact_app_scoped_rows": 19,
+    "eligible_candidate_sources": 4,
+    "eligible_candidate_rows": 14,
+    "eligible_literal_names": 8,
+    "candidate_feature_families": 7,
+    "excluded_generic_rating_rows": 3,
+    "excluded_entitlement_rows": 2,
+    "source_row_counts": {
+      "FISHYau/fishyau-morphe-patches": 1,
+      "gittermaster/hulu-tv-adblock-patch": 4,
+      "hartmanfrost/plex-seek-patches": 5,
+      "semicoloncolonel/mobile-enhancement-patches": 4,
+      "semicoloncolonel/tv-stream-patches": 4,
+      "UnkyBadTouch/plex-morphe-patches": 1
+    },
+    "catalog_exact_package_filter": "com.plexapp.android",
+    "universal_patches_excluded": true,
+    "universal_absence_does_not_mean_no_unindexed_patches": true
+  },
+  "rows": [
+    {
+      "source": "FISHYau/fishyau-morphe-patches",
+      "name": "Premium unlock",
+      "family": null,
+      "disposition": "exclude_entitlement",
+      "published_release": null,
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "gittermaster/hulu-tv-adblock-patch",
+      "name": "Block analytics & tracking",
+      "family": "optional_modern_privacy",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.2.0-hulu-v6",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "gittermaster/hulu-tv-adblock-patch",
+      "name": "Hide rating prompt",
+      "family": null,
+      "disposition": "exclude_generic_shared_rating",
+      "published_release": "v1.2.0-hulu-v6",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "gittermaster/hulu-tv-adblock-patch",
+      "name": "Hide sponsored content",
+      "family": "sponsored_feed_cleanup",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.2.0-hulu-v6",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "gittermaster/hulu-tv-adblock-patch",
+      "name": "Skip ads",
+      "family": "on_demand_and_pause_ads",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.2.0-hulu-v6",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "hartmanfrost/plex-seek-patches",
+      "name": "Disable telemetry",
+      "family": "optional_modern_privacy",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.0.0",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "hartmanfrost/plex-seek-patches",
+      "name": "Faster exact seeking",
+      "family": "exact_seek_latency",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.0.0",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "hartmanfrost/plex-seek-patches",
+      "name": "Faster seek buffering",
+      "family": "seek_buffering_profiles",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.0.0",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "hartmanfrost/plex-seek-patches",
+      "name": "Keep playing after confirming a seek",
+      "family": "seek_confirm_state",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.0.0",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "hartmanfrost/plex-seek-patches",
+      "name": "Use the new player by default",
+      "family": "new_player_preference",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.0.0",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/mobile-enhancement-patches",
+      "name": "Block analytics & tracking",
+      "family": "optional_modern_privacy",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.4.4",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/mobile-enhancement-patches",
+      "name": "Hide rating prompt",
+      "family": null,
+      "disposition": "exclude_generic_shared_rating",
+      "published_release": "v1.4.4",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/mobile-enhancement-patches",
+      "name": "Hide sponsored content",
+      "family": "sponsored_feed_cleanup",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.4.4",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/mobile-enhancement-patches",
+      "name": "Skip ads",
+      "family": "on_demand_and_pause_ads",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.4.4",
+      "upstream_form_factors": [
+        "MOBILE"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/tv-stream-patches",
+      "name": "Block analytics & tracking",
+      "family": "optional_modern_privacy",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.3.2",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/tv-stream-patches",
+      "name": "Hide rating prompt",
+      "family": null,
+      "disposition": "exclude_generic_shared_rating",
+      "published_release": "v1.3.2",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/tv-stream-patches",
+      "name": "Hide sponsored content",
+      "family": "sponsored_feed_cleanup",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.3.2",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "semicoloncolonel/tv-stream-patches",
+      "name": "Skip ads",
+      "family": "on_demand_and_pause_ads",
+      "disposition": "review_candidate_not_integrated",
+      "published_release": "v1.3.2",
+      "upstream_form_factors": [
+        "TV"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    },
+    {
+      "source": "UnkyBadTouch/plex-morphe-patches",
+      "name": "Premium unlock",
+      "family": null,
+      "disposition": "exclude_entitlement",
+      "published_release": null,
+      "upstream_form_factors": [
+        "UNSPECIFIED"
+      ],
+      "independently_verified_on_our_legacy_target": false
+    }
+  ],
+  "source_license_imports": "none; review only",
+  "existing_alpha_preserved": true
+}

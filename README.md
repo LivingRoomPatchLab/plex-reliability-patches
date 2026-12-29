@@ -1,3 +1,5 @@
+![LivingRoom Patch Lab — independent Plex reliability patches](assets/repository-preview.png)
+
 # Plex Reliability - Community
 
 Independent, version-gated Plex reliability patches compatible with Morphe.
@@ -6,7 +8,7 @@ Not affiliated with Plex or the Morphe project. No Plex APK or decompiled Plex c
 ## Status
 
 **Experimental. All four patches are off by default.**
-The first local build targets only original legacy Plex **10.30.8.4222 /971048929 ARM64**.
+The published alpha targets only original legacy Plex **10.30.8.4222 /971048929 ARM64**.
 A named patch checks the original app package/version/code, input certificate and exact method contracts;
 unreviewed or already-modified methods fail closed. Do not override a failed compatibility check.
 
@@ -41,7 +43,17 @@ To add this experimental release:
 5. Select only wanted patches. Do not uninstall production Plex, clear app data or weaken platform/source trust to force an install.
 
 The public repository, generated metadata, downloadable bundle and SDK signature/loading are verified separately.
-Physical Manager import, application and playback/performance acceptance remain owner tests.
+Source visibility in Morphe is owner-confirmed. Patch application and playback/performance acceptance remain owner tests.
+
+## One-stop source review
+
+The [December 29 ecosystem/integration review](docs/INTEGRATION_REVIEW_2026-12-29.md) accounts for the
+other Plex-specific sources, duplicate features, shared/universal exclusions, licenses and import risks.
+It identifies seven candidate feature families for separate modern-client work—not seven newly shipped patches.
+See the [machine-readable source inventory](docs/UPSTREAM_AUDIT_2026-12-29.json).
+The signed alpha, its compatibility and its four default-off patches are unchanged.
+
+The original [LivingRoom Patch Lab artwork](ARTWORK.md) includes a custom Morphe source icon and editable vector master.
 
 <!-- PATCHES_START -->
 > **[v0.1.0-alpha.1](https://github.com/LivingRoomPatchLab/plex-reliability-patches/releases/tag/v0.1.0-alpha.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)

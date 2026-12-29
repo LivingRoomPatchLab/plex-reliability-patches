@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+<title id="title">LivingRoom Patch Lab</title>
+<desc id="desc">An original mint sofa in front of a dark screen, with an amber repair patch at its upper right. Opaque navy background.</desc>
+<rect x="0" y="0" width="1024" height="1024" fill="#101D26"/>
+<rect x="244" y="230" width="536" height="354" rx="49" fill="#172A34" stroke="#36515B" stroke-width="22"/>
+<line x1="300" y1="290" x2="466" y2="290" stroke="#49636A" stroke-width="12" stroke-linecap="round"/>
+<rect x="270" y="423" width="484" height="221" rx="66" fill="#65E7C2"/>
+<line x1="512" y1="462" x2="512" y2="552" stroke="#133A39" stroke-width="16" stroke-linecap="round"/>
+<rect x="266" y="566" width="492" height="132" rx="34" fill="#65E7C2" stroke="#101D26" stroke-width="20"/>
+<rect x="208" y="507" width="120" height="201" rx="40" fill="#65E7C2" stroke="#101D26" stroke-width="20"/>
+<rect x="696" y="507" width="120" height="201" rx="40" fill="#65E7C2" stroke="#101D26" stroke-width="20"/>
+<line x1="275" y1="715" x2="275" y2="752" stroke="#65E7C2" stroke-width="24" stroke-linecap="round"/>
+<line x1="749" y1="715" x2="749" y2="752" stroke="#65E7C2" stroke-width="24" stroke-linecap="round"/>
+<g transform="rotate(-40 694 335)">
+<rect x="566" y="279" width="256" height="112" rx="42" fill="#F3B65C" stroke="#101D26" stroke-width="16"/>
+<rect x="663" y="302" width="62" height="66" rx="14" fill="#101D26"/>
+<circle cx="615" cy="321" r="7" fill="#765124"/><circle cx="615" cy="349" r="7" fill="#765124"/>
+<circle cx="773" cy="321" r="7" fill="#765124"/><circle cx="773" cy="349" r="7" fill="#765124"/>
+<line x1="681" y1="335" x2="707" y2="335" stroke="#F3B65C" stroke-width="8" stroke-linecap="round"/>
+</g>
+</svg>
