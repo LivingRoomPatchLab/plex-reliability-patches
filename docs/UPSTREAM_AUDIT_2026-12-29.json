@@ -6,10 +6,12 @@
     "external_catalog_sources": 6,
     "exact_app_scoped_rows": 19,
     "eligible_candidate_sources": 4,
-    "eligible_candidate_rows": 14,
-    "eligible_literal_names": 8,
-    "candidate_feature_families": 7,
-    "excluded_generic_rating_rows": 3,
+    "eligible_candidate_rows": 17,
+    "eligible_literal_names": 9,
+    "candidate_feature_families": 8,
+    "strict_plex_candidate_rows": 14,
+    "strict_plex_feature_families": 7,
+    "optional_shared_ui_rows": 3,
     "excluded_entitlement_rows": 2,
     "source_row_counts": {
       "FISHYau/fishyau-morphe-patches": 1,
@@ -49,8 +51,8 @@
     {
       "source": "gittermaster/hulu-tv-adblock-patch",
       "name": "Hide rating prompt",
-      "family": null,
-      "disposition": "exclude_generic_shared_rating",
+      "family": "optional_shared_rating_control",
+      "disposition": "optional_shared_ui_candidate",
       "published_release": "v1.2.0-hulu-v6",
       "upstream_form_factors": [
         "TV"
@@ -148,8 +150,8 @@
     {
       "source": "semicoloncolonel/mobile-enhancement-patches",
       "name": "Hide rating prompt",
-      "family": null,
-      "disposition": "exclude_generic_shared_rating",
+      "family": "optional_shared_rating_control",
+      "disposition": "optional_shared_ui_candidate",
       "published_release": "v1.4.4",
       "upstream_form_factors": [
         "MOBILE"
@@ -192,8 +194,8 @@
     {
       "source": "semicoloncolonel/tv-stream-patches",
       "name": "Hide rating prompt",
-      "family": null,
-      "disposition": "exclude_generic_shared_rating",
+      "family": "optional_shared_rating_control",
+      "disposition": "optional_shared_ui_candidate",
       "published_release": "v1.3.2",
       "upstream_form_factors": [
         "TV"

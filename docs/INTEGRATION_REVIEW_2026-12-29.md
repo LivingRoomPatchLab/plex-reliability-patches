@@ -9,10 +9,12 @@ Our aim is one trusted source with distinct, tested choices—not one giant patc
 ## Coverage and accounting
 
 The current community catalog contains **19 exact Plex-app rows across six external sources**. Universal
-all-app entries were excluded before counting. Of those rows, three are a generic shared Play-rating wrapper
-and two advertise entitlement unlocking; these are excluded from the integration shortlist. The remaining
-**14 rows across four sources have eight literal names and seven functional families**, because privacy
-variants overlap and several providers carry the same underlying Plex changes. Counts are a dated catalog
+all-app entries were excluded before counting. Two rows advertise entitlement unlocking and are excluded.
+The remaining **17 candidate rows across four sources** include **14 Plex-focused rows with eight literal
+names and seven functional families**, plus **three app-scoped shared rating-control rows** forming an eighth,
+optional UI family. Shared implementation does not make a Plex-scoped entry universal; rating control is
+retained for a one-stop source, without calling it a distinct Plex performance optimization. Privacy variants
+overlap and several providers carry the same underlying Plex changes. Counts are a dated catalog
 snapshot, not a guarantee that no private, unlisted or future repository exists.[1]
 
 The sources are:
@@ -35,7 +37,8 @@ and **4 Plex-app entries +1 universal**, respectively. A source can contribute b
 visible, so this is a metadata reconciliation, not a readback of that phone's installed bundle.[2][3][13]
 
 The shared rating wrapper is app-scoped in metadata but reuses generic Google Play review suppression across
-many apps. It is documented here for complete accounting, not counted as a new Plex-specific optimization.[3]
+many apps. It remains an optional UI candidate, separate from the seven Plex-focused families and from the
+genuinely universal entries the owner excluded.[3]
 
 ## Integration decisions
 
@@ -111,6 +114,12 @@ rather than claiming live behavior is untouched, along with VOD startup, resume,
 This stays separate from subscription/entitlement state. No paid-feature unlock, licensing/integrity workaround,
 Plex APK redistribution or signature substitution is part of the one-stop goal.
 
+### 8. Optional rating-prompt suppression — low-priority UI candidate
+
+Keep a Plex-only version-gated wrapper around the reviewed Play review-sheet behavior, rather than importing
+an all-app patch. A future implementation must preserve completed-task callbacks, handle absent/renamed review
+APIs honestly, and avoid advertising a no-op as a successful UI fix. No CPU, RAM or frame-time benefit is claimed.[3]
+
 ## What can be imported—and what cannot simply be dropped in
 
 **Candidates, with conditions:** the relevant repositories declare GPLv3. The Semicoloncolonel projects add
@@ -132,9 +141,10 @@ Hartmanfrost's description mentions Android/TV, but its retrieved catalog marks 
 an experimental unspecified-version entry. Do not inherit that wildcard or claim TV support from the README.
 Each original version/code/ABI, relevant method/native layout and device class needs independent validation.[1][5]
 
-**Exclude:** universal app tools under this review's scope; the generic shared rating wrapper from the distinct
-Plex-feature count; entitlement unlocking; any license/cryptographic/trust bypass; unrelated app patches; duplicate
+**Exclude:** universal app tools under this review's scope; entitlement unlocking; any license/cryptographic/trust
+bypass; unrelated app patches; duplicate
 fork implementations; and untested version-list expansion. Excluded implementation was not imported.
+The shared rating wrapper is included only as optional Plex-scoped UI value, not another unique performance fix.
 
 ## Ideal maintained source
 

@@ -49,7 +49,7 @@ Source visibility in Morphe is owner-confirmed. Patch application and playback/p
 
 The [December 29 ecosystem/integration review](docs/INTEGRATION_REVIEW_2026-12-29.md) accounts for the
 other Plex-specific sources, duplicate features, shared/universal exclusions, licenses and import risks.
-It identifies seven candidate feature families for separate modern-client work—not seven newly shipped patches.
+It identifies seven Plex-focused candidate families plus optional app-scoped rating control—not newly shipped patches.
 See the [machine-readable source inventory](docs/UPSTREAM_AUDIT_2026-12-29.json).
 The signed alpha, its compatibility and its four default-off patches are unchanged.
 
