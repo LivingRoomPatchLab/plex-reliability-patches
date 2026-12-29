@@ -49,6 +49,13 @@ class ReleaseWorkflowTest(unittest.TestCase):
             self.assertNotRegex(description, r';\S')
             self.assertEqual('false', default)
 
+    def test_verified_build_artifacts_are_retained_without_private_inputs(self):
+        validation = job(WORKFLOW.read_text(encoding='utf-8'), 'verify')
+        self.assertIn('actions/upload-artifact@v7.0.2', validation)
+        self.assertIn('patches/build/libs/*.mpp', validation)
+        self.assertIn('patches/build/test-results/test/*.xml', validation)
+        self.assertNotIn('private-inputs', validation)
+
     def test_release_requires_private_signing_configuration_and_public_key(self):
         release = job(WORKFLOW.read_text(encoding='utf-8'), 'release')
         self.assertIn('test -n "$MORPHE_SIGNING_KEY"', release)

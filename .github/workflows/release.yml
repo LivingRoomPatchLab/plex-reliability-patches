@@ -8,6 +8,7 @@ on:
 jobs:
   verify:
     name: Test and Android validation
+    timeout-minutes: 15
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -22,7 +23,16 @@ jobs:
       - name: Verify publication gates
         run: python3 .github/scripts/test_release_workflow.py
       - name: Test and build Android bundle
-        run: ./gradlew :patches:test :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=1
+        run: ./gradlew :patches:test :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=768m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8'
+      - name: Retain verified build and test evidence
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: verified-patches
+          if-no-files-found: error
+          path: |
+            patches/build/libs/*.mpp
+            patches/build/test-results/test/*.xml
+            patches-list.json
 
   release:
     name: Release
