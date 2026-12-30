@@ -94,9 +94,14 @@ for patch in data["patches"]:
             by_pkg[key] = {
                 "name": f"{app_name} ({suffix})" if suffix else app_name,
                 "package": package_name,
+                "formFactor": pkg_entry.get("formFactor"),
                 "patches": {},
-                "targets": pkg_entry.get("targets") or [],
+                "targets": [],
             }
+
+        for target in pkg_entry.get("targets") or []:
+            if target not in by_pkg[key]["targets"]:
+                by_pkg[key]["targets"].append(target)
 
         # Deduplicate patches that appear across multiple packages.
         if patch["name"] not in by_pkg[key]["patches"]:
@@ -226,7 +231,8 @@ def version_labels(targets):
         if version is None:
             continue
         label = f"experimental {version}" if target.get("isExperimental") else version
-        labels.append(label)
+        if label not in labels:
+            labels.append(label)
     return labels
 
 
@@ -269,17 +275,21 @@ def options_summary(options, visible=3):
     return f"<br><sub>Options: {summary}</sub>"
 
 
-def patches_table(patches):
+def patches_table(patches, package_name=None, form_factor=None):
     """Render a sorted markdown table of patches with full descriptions."""
     rows = [
-        "| Patch | Details |",
-        "|---|---|",
+        "| Patch | Versions | Details |",
+        "|---|---|---|",
     ]
 
     for patch in sorted(patches, key=lambda p: p["name"]):
         description = clean_description(patch.get("description") or "")
         details = markdown_cell(description) + options_summary(patch.get("options") or [])
-        rows.append(f"| **{markdown_cell(patch['name'])}** | {details} |")
+        targets = [target for package in patch.get("compatiblePackages") or []
+                   if package.get("packageName") == package_name and package.get("formFactor") == form_factor
+                   for target in package.get("targets") or []]
+        versions = ", ".join(f"`{markdown_cell(label)}`" for label in version_labels(targets)) or "—"
+        rows.append(f"| **{markdown_cell(patch['name'])}** | {versions} | {details} |")
 
     return "\n".join(rows)
 
@@ -371,7 +381,7 @@ def build_patches_doc():
             sections.append(versions)
             sections.append("")
 
-        sections.append(patches_table(patches))
+        sections.append(patches_table(patches, package_name, entry["formFactor"]))
         sections.append("")
         sections.append("---")
         sections.append("")
@@ -389,7 +399,7 @@ def build_patches_doc():
 # Build and inject.
 raw_ver = data["version"]
 ver = raw_ver.lstrip("v")
-total = sum(len(entry["patches"]) for entry in by_pkg.values()) + len(universal)
+total = len({patch["name"] for patch in data["patches"]})
 sorted_packages = sorted(by_pkg.values(), key=lambda entry: entry["name"].lower())
 
 readme = readme_path.read_text(encoding="utf-8")

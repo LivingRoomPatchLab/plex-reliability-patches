@@ -7,26 +7,36 @@ Not affiliated with Plex or the Morphe project. No Plex APK or decompiled Plex c
 
 ## Status
 
-**Experimental. All four patches are off by default.**
-The published alpha targets only original legacy Plex **10.30.8.4222 /971048929 ARM64**.
-A named patch checks the original app package/version/code, input certificate and exact method contracts;
-unreviewed or already-modified methods fail closed. Do not override a failed compatibility check.
+**0.2.0-alpha.1 is experimental: ten unique patch definitions, all off by default.**
+Four retained legacy TV reliability fixes are joined by six separately gated modern options.
+See the [modern implementation, exact compatibility and open gates](docs/MODERN_IMPLEMENTATION.md).
 
-## Patch scope
+## Exact original inputs
 
-- **Plex TV - single-snapshot remote listener:** retains one listener snapshot per input event, avoiding a disappearing weak-listener second lookup. Normal key dispatch is preserved.
-- **Plex TV - animation target correctness:** coalesces a repeated in-flight target, handles first-frame reversal, and cancels obsolete animations when animation is disabled. Does not globally remove animation or change normal duration/interpolation.
-- **Plex TV - recycled-card fallback cleanup:** cancels the card's own delayed title fallback before early-return rebinds and when clearing an item. Unrelated callbacks and normal image loading are preserved.
-- **Plex TV - optional tracker startup reduction:** suppresses two reviewed Kochava initializer/lazy-ID paths while preserving Context validation, initializer completion and the existing metrics result. This is not complete tracking removal, ad blocking or a demonstrated CPU fix.
+- Legacy TV **10.30.8.4222 /971048929 ARM64**: four legacy reliability fixes only.
+- Modern **2026.23.1 /971050610 ARM64**, minimum API24: six modern options, mobile and TV metadata.
+- Modern **2026.24.1 /971050679 ARM64**, minimum API32: six modern options, mobile metadata only; not an API30 Shield input.
 
-All four patches are TV-only. The optional tracker patch is no longer advertised as
-an untested mobile Plex entry. **Modern Plex Android 2026.24.1 is NOT supported.** Its React Native tracker
-bridge, Promise callbacks and deep-link contracts differ. Do not advertise a phone port by changing the
-version string. See [compatibility and limits](docs/COMPATIBILITY.md) and the
-[patch guide/change list](docs/PLEX_PATCH_GUIDE.md).
+Use complete legitimate original bundles for actual exports. Package/build, certificate metadata,
+original code and reviewed intervention contracts are gated. Do not override failed checks.
+OS eligibility is not device/playback acceptance. The legacy fixes are not advertised as modern ports.
 
-**First experimental release:** the corrected TV grouping and descriptions were compiled and tested in GitHub Actions.
-The bundle is locally signed; private publisher keys remain off GitHub. Device UI/playback/performance acceptance is still pending.
+## Included scope
+
+Legacy TV: single-snapshot remote dispatch; animation-target correctness; recycled-card fallback cleanup;
+and optional reviewed tracker startup reduction. Their exact target and logic remain unchanged.
+
+Modern, separately selectable:
+- Client ad-request/pause-ad function suppression, not server-inserted live-ad removal or entitlement changes.
+- Two promoted availability-card components, not general network-response rewriting.
+- Narrow React Native/Nitro privacy routes; preserves feature configuration, push, authentication and playback endpoints.
+- New-player Automatic fallback preference; prior explicit Off/kill decisions remain.
+- Startup/rebuffer time controls only; no RAM, cache, JNI or native-library expansion. Lower times can increase stalls.
+- Decoder operating-rate hint, default60fps, bounded0–120; zero retains original. Affects whole playback and can increase heat/power. No frame skipping.
+
+Seek-confirm and optional rating suppression are **not shipped**: safe input/prompt contracts remain open.
+No measured performance gain, complete tracking removal or physical playback acceptance is claimed.
+The source bundle uses the established publisher signature; private keys remain off GitHub.
 
 ## Add this source to Morphe Manager
 
@@ -37,7 +47,7 @@ Source: https://github.com/LivingRoomPatchLab/plex-reliability-patches
 To add this experimental release:
 
 1. Copy **this repository's GitHub URL** into Morphe Manager's add-source flow.
-2. Check that the source loads these four named patches and the supported version above.
+2. Check the ten named definitions and their individual version targets. Shared modern definitions appear in both compatibility groups; they are not sixteen unique patches.
 3. For a dev release, enable the source's pre-release channel. A Git repository with no released bundle is not an importable patch source.
 4. Obtain your own legitimate, original matching Plex input. No APK downloads are supplied here.
 5. Select only wanted patches. Do not uninstall production Plex, clear app data or weaken platform/source trust to force an install.
@@ -49,18 +59,19 @@ Source visibility in Morphe is owner-confirmed. Patch application and playback/p
 
 The [December 29 ecosystem/integration review](docs/INTEGRATION_REVIEW_2026-12-29.md) accounts for the
 other Plex-specific sources, duplicate features, shared/universal exclusions, licenses and import risks.
-It identifies seven Plex-focused candidate families plus optional app-scoped rating control—not newly shipped patches.
+The review identified seven candidate families plus optional app-scoped rating control. This release implements the six modern options listed above; seek-confirm, rating and general response filtering remain open.
 See the [machine-readable source inventory](docs/UPSTREAM_AUDIT_2026-12-29.json).
-The signed alpha, its compatibility and its four default-off patches are unchanged.
+The earlier signed0.1.0-alpha.1 release is retained; its four legacy interventions and compatibility remain unchanged.
 
 The original [LivingRoom Patch Lab artwork](ARTWORK.md) includes a custom Morphe source icon and editable vector master.
 
 <!-- PATCHES_START -->
-> **[v0.1.0-alpha.1](https://github.com/LivingRoomPatchLab/plex-reliability-patches/releases/tag/v0.1.0-alpha.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v0.2.0-alpha.1](https://github.com/LivingRoomPatchLab/plex-reliability-patches/releases/tag/v0.2.0-alpha.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Plex (Android TV)**](PATCHES.md#plex-android-tv-complexappandroid) | 4 | `experimental 10.30.8.4222` | [`com.plexapp.android`](https://play.google.com/store/apps/details?id=com.plexapp.android) |
+| 1 | [**Plex**](PATCHES.md#plex-complexappandroid) | 6 | `experimental 2026.23.1`, `experimental 2026.24.1` | [`com.plexapp.android`](https://play.google.com/store/apps/details?id=com.plexapp.android) |
+| 2 | [**Plex (Android TV)**](PATCHES.md#plex-android-tv-complexappandroid) | 10 | `experimental 10.30.8.4222`, `experimental 2026.23.1` | [`com.plexapp.android`](https://play.google.com/store/apps/details?id=com.plexapp.android) |
 <!-- PATCHES_END -->
 
 ## Build and test
@@ -83,7 +94,7 @@ The original input certificate is pinned for verification; no original-signature
   normalizing NOP layout only; original methods remain unchanged and reapplication is refused.
 - Private APKs, reference implementations, device identities and local evidence are deliberately excluded.
 - These are transformation/fixture checks, **not Android UI, account, playback, frame-time, memory or CPU acceptance**.
-- No promise of faster Plex, elimination of all trackers, premium entitlement, ad skipping or modern phone support.
+- No promise of faster Plex, elimination of all trackers, premium entitlement, universal ad skipping or compatibility beyond the exact listed modern inputs.
 
 ## Release maintenance
 

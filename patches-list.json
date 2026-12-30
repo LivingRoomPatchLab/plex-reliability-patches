@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0-alpha.1",
   "patches": [
     {
       "name": "Plex TV - animation target correctness",
@@ -120,6 +120,407 @@
               "isExperimental": true,
               "minSdk": 26,
               "description": "Exact reviewed legacy ARM64 input. Experimental transformations; no measured speed or complete app acceptance claim."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex modern - buffering time thresholds",
+      "description": "Separately controls reviewed startup and rebuffer time thresholds in both player load controls. No RAM target, demux-cache, transfer-buffer, back-buffer or native-library changes. Shorter thresholds may increase stalls, especially over Wi-Fi; not a proven speed gain. Experimental and off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "startBufferMs",
+          "title": "Startup buffer time (milliseconds)",
+          "description": "Stock2500; lower time can start sooner but tolerate less network variation.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 2000,
+          "values": null
+        },
+        {
+          "key": "rebufferMs",
+          "title": "Rebuffer recovery time (milliseconds)",
+          "description": "Stock5000; must be at least startup time. Lower values can stall more frequently.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 4000,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Plex modern - client ad-request suppression",
+      "description": "Suppresses reviewed client ad-request and pause-ad functions. Does not remove server-inserted live ads; live startup/free-service behavior needs acceptance. Off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex modern - decoder operating-rate hint",
+      "description": "Optional codec hint affecting whole playback, not only seeking. Raises only positive known rates below the selected hint; preserves unknown and already-higher rates. No frame skipping or bitstream rewriting. May increase power/heat and may not improve seeking. Experimental and off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "decoderRateHint",
+          "title": "Codec operating-rate hint (fps)",
+          "description": "Zero preserves the original. Default60 is deliberately below upstream240; this affects whole playback and needs device/thermal acceptance.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 60,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Plex modern - narrow network privacy",
+      "description": "Filters reviewed Plex analytics/measurement and Kochava hosts only on React Native and Nitro request routes. Does not disable SDK initialization or cover every native SDK route. Preserves feature flags, push, authentication and playback endpoints. Failed requests may still trigger app retries; not a proven CPU fix. Off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex modern - prefer new player on Automatic",
+      "description": "Changes reviewed Automatic-player fallback sites. Explicit Off/prior kill decisions remain; remote feature configuration is not blocked. Codec/HDR/audio/live acceptance required. Off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Plex modern - promoted-card cleanup",
+      "description": "Hides two reviewed promoted availability-card components without changing ordinary watch availability. Component-only cleanup; does not rewrite network response bodies. Off by default.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
+            },
+            {
+              "version": "2026.24.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050679
+              },
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": "Reviewed modern phone ARM64 code; complete native bundle required. Not Android11."
+            }
+          ]
+        },
+        {
+          "packageName": "com.plexapp.android",
+          "name": "Plex",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": null,
+          "signatures": [
+            "822cd1246884be960e0f2667eb8afc5f7df08920363c2f16742933bfeb5717c6"
+          ],
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "2026.23.1",
+              "versionCodes": {
+                "ARM64_V8A": 971050610
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": "Reviewed original modern ARM64 code; complete native bundle required. Device acceptance pending."
             }
           ]
         }

@@ -1,3 +1,5 @@
+> **Scope:** This guide describes the four legacy-TV interventions. For the separately gated modern0.2 options and exact inputs, see [Modern implementation](MODERN_IMPLEMENTATION.md).
+
 # Compatibility and acceptance limits
 
 ## Reviewed legacy input

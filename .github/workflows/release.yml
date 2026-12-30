@@ -20,8 +20,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Verify publication gates
-        run: python3 .github/scripts/test_release_workflow.py
+      - name: Verify publication and documentation gates
+        run: |
+          python3 .github/scripts/test_release_workflow.py
+          python3 .github/scripts/test_generated_patch_docs.py
       - name: Test and build Android bundle
         run: ./gradlew :patches:test :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=768m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8'
       - name: Retain verified build and test evidence

@@ -1,3 +1,5 @@
+> **Scope:** This guide describes the four legacy-TV interventions. For the separately gated modern0.2 options and exact inputs, see [Modern implementation](MODERN_IMPLEMENTATION.md).
+
 # Plex patch guide and first-public-release change list
 
 Release: **0.1.0-alpha.1**, an experimental legacy-TV source. Full GitHub Actions compilation, Android API checks and11 regressions passed. The released bundle is signed locally and SDK-loaded; modern phone support and physical device acceptance are not claimed.
