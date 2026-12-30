@@ -13,12 +13,14 @@ class ModernDefinitionTest {
             val patch=holder!!.getMethod(getter).invoke(null) as Patch
             assertFalse(patch.default)
             assertTrue(patch.name!!.startsWith("Plex modern - "))
-            assertEquals(1,patch.compatibility!!.size)
-            val c=patch.compatibility!!.single()
-            assertEquals(FormFactor.MOBILE,c.formFactor)
-            assertEquals("com.plexapp.android",c.packageName)
-            assertEquals(setOf("2026.24.1"),c.targets.map{it.version}.toSet())
-            assertTrue(c.targets.all{it.minSdk==32 && it.isExperimental})
+            assertEquals(2,patch.compatibility!!.size)
+            val mobile=patch.compatibility!!.single{it.formFactor==FormFactor.MOBILE}
+            val tv=patch.compatibility!!.single{it.formFactor==FormFactor.TV}
+            assertEquals("com.plexapp.android",mobile.packageName)
+            assertEquals(setOf("2026.23.1","2026.24.1"),mobile.targets.map{it.version}.toSet())
+            assertEquals(setOf("2026.23.1"),tv.targets.map{it.version}.toSet())
+            assertTrue(tv.targets.all{it.minSdk==24 && it.isExperimental})
+            assertTrue(mobile.targets.all{it.minSdk==(if(it.version=="2026.23.1")24 else 32) && it.isExperimental})
         }
     }
 }

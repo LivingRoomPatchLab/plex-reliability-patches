@@ -26,3 +26,12 @@ Independent patch definitions and synthetic tests, Copyright2026 Plex Reliabilit
 Build infrastructure and metadata generator adapted from MorpheApp/morphe-patches-template (GPLv3); upstream notices preserved.
 Plex and Morphe names identify compatibility only. This project is not affiliated with either project.
 No Plex application binary, resource, artwork, decompiled implementation or account data is distributed.
+
+
+Modern adaptations (changed versions, 2026-12-29)
+================================================
+Plex resource patch locations and Hermes edit design: semicoloncolonel/tv-stream-patches v1.3.2, GPL-3.0 plus retained section-7 terms.
+New-player pattern and native request-route locations: hartmanfrost/plex-seek-patches v1.0.0, commit64a6e7ec0aff1012b3e023a358d4bbbe0092c371, GPLv3.
+Original upstream LICENSE and NOTICE files are retained verbatim under licenses/. Their complete credits are preserved; that does not mean all upstream patches or third-party libraries are included here.
+Changed here: exact original-version/code/site contracts, default-off experimental options, atomic bounded resource edits, narrow privacy policy preserving flags/push/auth, and synthetic plus private original-input tests. Broad DNS/URL interception, entitlement features and upstream high-risk defaults are not imported.
+These are modified independent Plex Reliability implementations, not unmodified upstream releases. All original authors retain credit.

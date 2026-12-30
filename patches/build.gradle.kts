@@ -126,6 +126,7 @@ tasks {
 
 dependencies {
     testImplementation(libs.morphe.patcher)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -135,6 +136,30 @@ tasks.test {
     maxParallelForks = 1
     jvmArgs("-XX:ActiveProcessorCount=2")
 }
+
+// A raw DEX extension, not a ZIP renamed to .mpe. Only this owned helper enters the app.
+val privacyExtension = tasks.register("privacyExtension") {
+    dependsOn(tasks.named("compileJava"))
+    val helper = layout.buildDirectory.file("classes/java/main/community/plexreliability/extension/NetworkPrivacy.class")
+    val output = layout.buildDirectory.file("generated/privacy-resources/extensions/privacy.mpe")
+    inputs.file(helper)
+    outputs.file(output)
+    doLast {
+        val dexDir = layout.buildDirectory.dir("privacy-dex").get().asFile
+        dexDir.mkdirs()
+        D8.run(D8Command.builder()
+            .addProgramFiles(helper.get().asFile.toPath())
+            .setMode(CompilationMode.RELEASE)
+            .setMinApiLevel(24)
+            .setOutput(dexDir.toPath(), OutputMode.DexIndexed)
+            .build())
+        val target = output.get().asFile
+        target.parentFile.mkdirs()
+        dexDir.resolve("classes.dex").copyTo(target, overwrite = true)
+    }
+}
+sourceSets["main"].resources.srcDir(layout.buildDirectory.dir("generated/privacy-resources"))
+tasks.named("processResources") { dependsOn(privacyExtension) }
 
 // Keep Java fixture bytecode aligned with the plugin's Kotlin/JVM 11 target.
 tasks.withType<JavaCompile>().configureEach {

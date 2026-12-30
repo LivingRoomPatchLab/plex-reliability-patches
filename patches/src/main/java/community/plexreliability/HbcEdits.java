@@ -20,7 +20,7 @@ public final class HbcEdits {
         if(input==null || input.length<148 || input.length>32*1024*1024)throw new IllegalArgumentException("Unsupported Hermes size");
         byte[] magic={(byte)0xc6,0x1f,(byte)0xbc,3,(byte)0xc1,3,0x19,0x1f};
         for(int i=0;i<8;i++)if(input[i]!=magic[i])throw new IllegalArgumentException("Not Hermes bytecode");
-        if(input[8]!=99 || input[9]!=0 || input[10]!=0 || input[11]!=0)throw new IllegalArgumentException("Unreviewed Hermes version");
+        if((input[8]!=99 && input[8]!=96) || input[9]!=0 || input[10]!=0 || input[11]!=0)throw new IllegalArgumentException("Unreviewed Hermes version");
         int body=input.length-20;
         if(!Arrays.equals(digest("SHA-1",input,0,body),Arrays.copyOfRange(input,body,input.length)))
             throw new IllegalArgumentException("Invalid original Hermes footer");

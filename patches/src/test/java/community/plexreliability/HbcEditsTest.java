@@ -19,6 +19,21 @@ public class HbcEditsTest {
         try{return (byte[])c.getMethod("edit",byte[].class,int[].class,int[].class,String[].class,byte[][].class).invoke(null,b,at,lengths,hashes,replacement);}
         catch(InvocationTargetException e){throw (Exception)e.getCause();}
     }
+    @Test public void supportsOnlyReviewedVersion96And99Layouts() throws Exception {
+        byte[] b=fixture();b[8]=96;
+        System.arraycopy(MessageDigest.getInstance("SHA-1").digest(Arrays.copyOf(b,236)),0,b,236,20);
+        byte[] out=edit(b,new int[]{140},new int[]{4},new String[]{siteHash(b)},new byte[][]{{121,0,92,0}});
+        assertEquals(121,out[140]);
+    }
+    @Test public void rejectsInvalidFooterAndAlreadyChangedOrOverlappingSites() throws Exception {
+        byte[] b=fixture();String digest=siteHash(b);b[250]^=1;
+        assertThrows(IllegalArgumentException.class,()->edit(b,new int[]{140},new int[]{4},new String[]{digest},new byte[][]{{1,1}}));
+        byte[] original=fixture();
+        assertThrows(IllegalArgumentException.class,()->edit(original,new int[]{140,140},new int[]{4,4},new String[]{digest,digest},new byte[][]{{1},{2}}));
+        byte[] edited=edit(original,new int[]{140},new int[]{4},new String[]{digest},new byte[][]{{9}});
+        assertThrows(IllegalArgumentException.class,()->edit(edited,new int[]{140},new int[]{4},new String[]{digest},new byte[][]{{8}}));
+        assertArrayEquals(fixture(),original);
+    }
     @Test public void appliesGuardedEditWithoutMutatingInputAndRetainsValidFooter() throws Exception {
         byte[] b=fixture(),before=b.clone();byte[] out=edit(b,new int[]{140},new int[]{4},new String[]{siteHash(b)},new byte[][]{{(byte)150,0,118,0}});
         assertArrayEquals(before,b);assertEquals(150,out[140]&255);
