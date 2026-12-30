@@ -16,7 +16,7 @@ patches {
     // TODO: Update this section with your project details.
     about {
         name = "Plex Reliability - Community"
-        description = "Version-gated legacy Plex navigation fixes and optional startup work reduction"
+        description = "Version-gated Plex TV reliability and separately gated modern cleanup, privacy and optional tuning"
         source = providers.gradleProperty("releaseRepository")
             .orElse(providers.environmentVariable("GITHUB_REPOSITORY"))
             .map { require(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+").matches(it)); "https://github.com/$it" }
@@ -137,18 +137,20 @@ tasks.test {
     jvmArgs("-XX:ActiveProcessorCount=2")
 }
 
-// A raw DEX extension, not a ZIP renamed to .mpe. Only this owned helper enters the app.
+// Raw DEX extension, not a ZIP renamed to .mpe. Only owned app helpers enter the app.
 val privacyExtension = tasks.register("privacyExtension") {
     dependsOn(tasks.named("compileJava"))
-    val helper = layout.buildDirectory.file("classes/java/main/community/plexreliability/extension/NetworkPrivacy.class")
+    val helpers = listOf("NetworkPrivacy", "DecoderRate").map {
+        layout.buildDirectory.file("classes/java/main/community/plexreliability/extension/$it.class")
+    }
     val output = layout.buildDirectory.file("generated/privacy-resources/extensions/privacy.mpe")
-    inputs.file(helper)
+    inputs.files(helpers)
     outputs.file(output)
     doLast {
         val dexDir = layout.buildDirectory.dir("privacy-dex").get().asFile
         dexDir.mkdirs()
         D8.run(D8Command.builder()
-            .addProgramFiles(helper.get().asFile.toPath())
+            .addProgramFiles(helpers.map { it.get().asFile.toPath() })
             .setMode(CompilationMode.RELEASE)
             .setMinApiLevel(24)
             .setOutput(dexDir.toPath(), OutputMode.DexIndexed)

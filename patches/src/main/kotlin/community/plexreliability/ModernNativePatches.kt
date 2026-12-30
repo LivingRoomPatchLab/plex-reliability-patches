@@ -14,6 +14,9 @@ private val nativePrivacyContracts=mapOf(
  "2026.24.1" to listOf("485824a57ef2bf01f372cb695af348f551826bc3571a6f7875ba3dbe52c8fdfe","7ee6cbc002219428c17fe50c3004491522ed0d979bdc75523cf5d9852b12fd2e","fe1bfc518e04c5e16fbcae36dbe023523280c2faa00fa2c8b7e86787c319d38c")
 )
 
+// Shared injection executes once if both privacy and decoder options are selected.
+internal val modernAppExtension=patch { extendWith("extensions/privacy.mpe") }
+
 /** Adapted route locations credited in NOTICE; intentionally no global DNS, URLConnection or push hooks. */
 val modernPrivacyPatch=patch(
  name="Plex modern - narrow network privacy",
@@ -21,8 +24,7 @@ val modernPrivacyPatch=patch(
  default=false
 ) {
  compatibleWith(*modernCompatibilities.toTypedArray())
- dependsOn(modernInputGuard)
- extendWith("extensions/privacy.mpe")
+ dependsOn(modernInputGuard,modernAppExtension)
  execute {
   val rn=Fingerprint(definingClass="Lcom/facebook/react/modules/network/NetworkingModule;",name="sendRequest",returnType="V",parameters=listOf("Ljava/lang/String;","Ljava/lang/String;","D","Lcom/facebook/react/bridge/ReadableArray;","Lcom/facebook/react/bridge/ReadableMap;","Ljava/lang/String;","Z","D","Z")).match().method
   val request=Fingerprint(definingClass="Lcom/margelo/nitro/nitrofetch/NitroRequest;",name="<init>").match().method
