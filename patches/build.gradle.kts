@@ -160,6 +160,13 @@ val privacyExtension = tasks.register("privacyExtension") {
 }
 sourceSets["main"].resources.srcDir(layout.buildDirectory.dir("generated/privacy-resources"))
 tasks.named("processResources") { dependsOn(privacyExtension) }
+// sourcesJar also consumes main resources during the complete release/generator lifecycle.
+tasks.named("sourcesJar") { dependsOn(privacyExtension) }
+tasks.withType<Jar>().configureEach {
+    from(rootProject.file("LICENSE"))
+    from(rootProject.file("NOTICE"))
+    from(rootProject.file("licenses")) { into("licenses") }
+}
 
 // Keep Java fixture bytecode aligned with the plugin's Kotlin/JVM 11 target.
 tasks.withType<JavaCompile>().configureEach {
